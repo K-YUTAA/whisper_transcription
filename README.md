@@ -31,7 +31,12 @@ A high-performance, local voice input tool for macOS (Apple Silicon), powered by
     brew install portaudio
     ```
 
-3.  **Set up Python Environment**:
+3.  **Install Ollama (for Text Formatting)**:
+    - Download from [ollama.com](https://ollama.com) or run `brew install ollama`.
+    - Start the server: `ollama serve`
+    - Pull the model: `ollama pull gemma2:9b-instruct-q4_K_M`
+
+4.  **Set up Python Environment**:
     ```bash
     # Create a virtual environment (use Python 3.13 or lower)
     python3.13 -m venv .venv

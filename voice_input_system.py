@@ -9,6 +9,7 @@ import mlx_whisper
 from audio_recorder import AudioRecorder
 from hotkey_listener import HotkeyListener
 from auto_paste import AutoPaste
+from text_formatter import TextFormatter
 
 class VoiceInputSystem:
     def __init__(self, model_size, activation_key, language):
@@ -18,6 +19,7 @@ class VoiceInputSystem:
         # Pass start and stop methods directly
         self.hotkey = HotkeyListener(activation_key, self.start_recording, self.stop_recording)
         self.paster = AutoPaste()
+        self.formatter = TextFormatter() # Initialize formatter
         self.is_recording = False
         self.language = language
         
@@ -100,7 +102,9 @@ class VoiceInputSystem:
             print(f"Transcribed: {text}")
             
             if text:
-                self.paster.paste(text)
+                # Format text using Ollama
+                formatted_text = self.formatter.format_text(text)
+                self.paster.paste(formatted_text)
                 
         except Exception as e:
             print(f"Error during transcription: {e}")
